@@ -27,3 +27,34 @@ if(mix){
   mix.hidden=false;state.hidden=false;renderMix();
   mix.addEventListener('change',renderMix);
 }
+
+(() => {
+  const season = {"tomate": ["Trasplanta de abril a junio como referencia, una vez pasen las heladas.", "De junio a noviembre en la referencia de huerta. Las campañas de cultivo protegido pueden extender la recolección.", [["Calendario de trasplante", "https://www.zaragoza.es/cont/paginas/catalogopublicaciones/doc/12470.pdf#page=7"], ["Calendario de recolección", "https://www.zaragoza.es/cont/paginas/noticias/calendario.pdf#page=2"]]], "pepino": ["Trasplanta de mayo a julio como referencia, con el terreno templado.", "De junio a octubre en la referencia de huerta. Algunas zonas recolectan también en invierno.", [["Calendario de trasplante", "https://www.zaragoza.es/cont/paginas/catalogopublicaciones/doc/12470.pdf#page=7"], ["Calendario de recolección", "https://www.zaragoza.es/cont/paginas/noticias/calendario.pdf#page=2"], ["Campañas nacionales (MAPA)", "https://www.mapa.gob.es/dam/mapa/contenido/estadisticas/temas/estadisticas-agrarias/2.agricultura/8.-calendarios_siembras-recoleccion/calendario-2014-2016/ccaa/00-espana.pdf#page=9"]]], "pimiento": ["Trasplanta de abril a junio, cuando haya pasado el frío en tu zona.", "De julio a noviembre como referencia de huerta; en algunas zonas y cultivos protegidos se recolecta en otras épocas.", [["Calendario de trasplante", "https://www.zaragoza.es/cont/paginas/catalogopublicaciones/doc/12470.pdf#page=7"], ["Calendario de recolección", "https://www.zaragoza.es/cont/paginas/noticias/calendario.pdf#page=2"], ["Campañas nacionales (MAPA)", "https://www.mapa.gob.es/dam/mapa/contenido/estadisticas/temas/estadisticas-agrarias/2.agricultura/8.-calendarios_siembras-recoleccion/calendario-2014-2016/ccaa/00-espana.pdf#page=10"]]], "calabaza": ["Trasplanta en abril o mayo, o siembra en tierra de abril a junio, cuando ya no se esperen heladas.", "De septiembre a diciembre en la referencia de huerta; el MAPA registra también cosecha de algunas campañas de verano.", [["Calendario de trasplante y siembra", "https://www.zaragoza.es/cont/paginas/catalogopublicaciones/doc/12470.pdf#page=7"], ["Calendario de recolección", "https://www.zaragoza.es/cont/paginas/noticias/calendario.pdf#page=2"], ["Campañas nacionales (MAPA)", "https://www.mapa.gob.es/dam/mapa/contenido/estadisticas/temas/estadisticas-agrarias/2.agricultura/8.-calendarios_siembras-recoleccion/calendario-2014-2016/ccaa/00-espana.pdf#page=9"]]], "calabacin": ["Trasplanta en abril o mayo, o siembra directamente de abril a junio una vez pasado el frío.", "De junio a noviembre en la referencia de huerta. En algunas zonas también hay cosecha fuera de ese tramo.", [["Calendario de trasplante y siembra", "https://www.zaragoza.es/cont/paginas/catalogopublicaciones/doc/12470.pdf#page=7"], ["Calendario de recolección", "https://www.zaragoza.es/cont/paginas/noticias/calendario.pdf#page=2"], ["Campañas nacionales (MAPA)", "https://www.mapa.gob.es/dam/mapa/contenido/estadisticas/temas/estadisticas-agrarias/2.agricultura/8.-calendarios_siembras-recoleccion/calendario-2014-2016/ccaa/00-espana.pdf#page=9"]]], "cebollas": ["Trasplanta plantones de febrero a abril o de septiembre a diciembre en la referencia de huerta; elige una variedad adecuada a la época.", "De abril a octubre en los ciclos de la guía: primero las tempranas y después las tardías.", [["Calendario de trasplante", "https://www.zaragoza.es/cont/paginas/catalogopublicaciones/doc/12470.pdf#page=7"], ["Campañas nacionales (MAPA)", "https://www.mapa.gob.es/dam/mapa/contenido/estadisticas/temas/estadisticas-agrarias/2.agricultura/8.-calendarios_siembras-recoleccion/calendario-2014-2016/ccaa/00-espana.pdf#page=10"]]], "ajos": ["Planta los dientes directamente. Noviembre a enero es una referencia de invierno; las fechas se adelantan o retrasan según la variedad y el clima.", "Junio y julio son la referencia para recoger las cabezas, no los ajetes.", [["Calendario de siembra andaluz", "https://www.juntadeandalucia.es/export/drupaljda/DECO21_Andalhuerto_Educacion_infantil_primaria_2021.pdf#page=43"], ["Campañas nacionales (MAPA)", "https://www.mapa.gob.es/dam/mapa/contenido/estadisticas/temas/estadisticas-agrarias/2.agricultura/8.-calendarios_siembras-recoleccion/calendario-2014-2016/ccaa/00-espana.pdf#page=10"]]], "acelgas": ["Trasplanta de abril a noviembre o siembra directamente de abril a octubre como referencia de huerta de interior.", "Puede recolectarse todo el año donde el clima y la fecha de plantación lo permiten. Corta las hojas exteriores y deja las del centro para que siga creciendo.", [["Calendario de trasplante y siembra", "https://www.zaragoza.es/cont/paginas/catalogopublicaciones/doc/12470.pdf#page=7"], ["Calendario de recolección", "https://www.zaragoza.es/cont/paginas/noticias/calendario.pdf#page=2"]]]};
+  const path = location.pathname.replace(/\/index[.]html$/, '/').replace(/^\/+|\/+$/g, '');
+  if (!Object.hasOwn(season,path) || document.querySelector('#calendario-ficha')) return;
+  const hero = document.querySelector('main .hero');
+  if (!hero) return;
+  const [plant,harvest,sources] = season[path];
+  const el = (tag, text) => {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    return node;
+  };
+  const block = el('section');
+  block.id='calendario-ficha'; block.className='section';
+  block.setAttribute('aria-labelledby','calendario-ficha-titulo');
+  const h=el('h2','Cuándo plantar y recolectar');
+  h.id='calendario-ficha-titulo'; block.append(h);
+  for (const [label,body] of [['Cuándo plantar:',plant],['Cuándo recolectar:',harvest]]) {
+    const p=el('p'); p.append(el('strong',label), ' '+body); block.append(p);
+  }
+  const details = el('details'); details.append(el('summary','Fuentes de la ficha'));
+  const list=el('ul');
+  for (const [label,url] of sources) {
+    const li=el('li'); const a=el('a',label); a.href=url; li.append(a); list.append(li);
+  }
+  details.append(list); block.append(details);
+  const links=el('div'); links.className='pills';
+  const a=el('a','Ver calendario por mes'); a.className='pill'; a.href='/#por-mes';
+  links.append(a); block.append(links); hero.after(block);
+})();
