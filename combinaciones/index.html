@@ -7,14 +7,102 @@
 <meta property="og:title" content="Combinaciones de verduras para conservar o cocinar | LasConservas.com"><meta property="og:description" content="Ideas con varias verduras del huerto: encurtido probado de calabacín y cebolla, preparaciones cocinadas para congelar e ideas de consumo inmediato."><meta property="og:url" content="https://lasconservas.com/combinaciones/">
 <meta property="og:image" content="https://lasconservas.com/media/portada-guia.jpg"><meta property="og:image:alt" content="Portada de LasConservas.com con tomate, pepino y pimiento">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://lasconservas.com/#web","url":"https://lasconservas.com/","name":"LasConservas.com","inLanguage":"es"},{"@type":"WebPage","@id":"https://lasconservas.com/combinaciones/#pagina","url":"https://lasconservas.com/combinaciones/","name":"Combinaciones de verduras para conservar o cocinar","description":"Ideas con varias verduras del huerto: encurtido probado de calabacín y cebolla, preparaciones cocinadas para congelar e ideas de consumo inmediato.","inLanguage":"es","isPartOf":{"@id":"https://lasconservas.com/#web"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://lasconservas.com/"},{"@type":"ListItem","position":2,"name":"Combinaciones de verduras para conservar o cocinar","item":"https://lasconservas.com/combinaciones/"}]}]}</script>
-<script src="/media/guia.js?v=metodos" defer></script>
+<style>#selector-combinaciones [hidden]{display:none!important}.mix-control button{font:inherit;cursor:pointer}.ingrediente-pendiente{font-weight:700}</style>
 </head><body><a class="skip" href="#contenido">Saltar al contenido</a>
 <header><div class="wrap masthead"><a class="brand" href="/">LasConservas.com</a><nav aria-label="Navegación principal"><a href="/">Por producto</a><a href="/combinaciones/" aria-current="page">Combinaciones</a><a href="/metodos/">Métodos y seguridad</a></nav></div></header>
 <main id="contenido" class="wrap"><nav class="crumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> <span aria-hidden="true">›</span> <span>Combinaciones de verduras para conservar o cocinar</span></nav>
-<div class="hero"><p class="eyebrow">Combina lo que tienes</p><h1>Combinaciones de verduras para conservar o cocinar</h1><p class="lede">Elige los ingredientes disponibles. Separamos las recetas probadas de conserva, las preparaciones cocinadas para congelar y las ideas de consumo inmediato.</p></div><section class="section" id="ideas"><h2>Ideas según tus verduras</h2><fieldset class="mix-control" data-mix-filter hidden><legend>Marca los ingredientes que tienes</legend><label><input type="checkbox" value="tomate"> Tomate</label><label><input type="checkbox" value="pepino"> Pepino</label><label><input type="checkbox" value="pimiento"> Pimiento</label><label><input type="checkbox" value="calabaza"> Calabaza</label><label><input type="checkbox" value="calabacin"> Calabacín</label><label><input type="checkbox" value="cebollas"> Cebollas</label><label><input type="checkbox" value="ajos"> Ajos</label><label><input type="checkbox" value="acelgas"> Acelgas</label></fieldset><p class="muted" id="resultado-combinaciones" role="status" hidden></p><div class="cards"><article class="card" data-ingredients="calabacin cebollas"><p class="badges"><span class="tag">Encurtido en conserva</span> <span class="tag tag-destino">Despensa (tarro sin abrir)</span></p><h3>Calabacín y cebolla en encurtido agridulce</h3><p>Usa la combinación y las proporciones de la receta probada. Un salteado de ambos no se puede conservar con ese proceso.</p><p><a href="https://nchfp.uga.edu/how/pickle/vegetable-pickles/pickled-bread-and-butter-zucchini/">Receta probada (inglés)</a></p></article>
+<div class="hero"><p class="eyebrow">Combina lo que tienes</p><h1>Combinaciones de verduras para conservar o cocinar</h1><p class="lede">Elige los ingredientes disponibles. Separamos las recetas probadas de conserva, las preparaciones cocinadas para congelar y las ideas de consumo inmediato.</p></div><section class="section" id="ideas"><h2>Ideas según tus verduras</h2>
+<div id="selector-combinaciones">
+<fieldset class="mix-control" aria-describedby="ayuda-ingredientes" hidden><legend>Marca los ingredientes que tienes</legend>
+<p id="ayuda-ingredientes" style="flex-basis:100%;margin:0">El filtro compara las verduras principales. En cada receta verás también el resto de ingredientes.</p>
+<label><input type="checkbox" value="acelgas"> Acelgas</label>
+<label><input type="checkbox" value="ajos"> Ajos</label>
+<label><input type="checkbox" value="calabacin"> Calabacín</label>
+<label><input type="checkbox" value="calabaza"> Calabaza</label>
+<label><input type="checkbox" value="cebollas"> Cebollas</label>
+<label><input type="checkbox" value="guindilla"> Guindilla</label>
+<label><input type="checkbox" value="patatas"> Patatas</label>
+<label><input type="checkbox" value="pepino"> Pepino</label>
+<label><input type="checkbox" value="pimiento"> Pimiento</label>
+<label><input type="checkbox" value="puerro"> Puerro</label>
+<label><input type="checkbox" value="tomate"> Tomate</label>
+<button type="button" class="pill" id="limpiar-ingredientes" hidden>Limpiar selección</button></fieldset>
+<p class="muted" id="resultado-combinaciones" role="status"></p>
+<section id="puedes-hacerla" aria-labelledby="titulo-puedes" hidden><h3 id="titulo-puedes">Puedes hacerla</h3><p class="sin-resultados">Todavía no hay una combinación con todas las verduras que has marcado.</p><div class="cards"></div></section>
+<section id="falta-un-ingrediente" aria-labelledby="titulo-falta" hidden><h3 id="titulo-falta">Te falta un ingrediente</h3><p class="sin-resultados">No hay otras propuestas a las que solo les falte una verdura. <a href="/#por-nombre">Consulta las fichas por producto</a>.</p><div class="cards"></div></section>
+<section id="todas-las-combinaciones" aria-labelledby="titulo-todas"><h3 id="titulo-todas">Todas las combinaciones</h3><div class="cards">
+<article class="card" data-ingredients="calabacin cebollas"><p class="badges"><span class="tag">Encurtido en conserva</span> <span class="tag tag-destino">Despensa (tarro sin abrir)</span></p><h3>Calabacín y cebolla en encurtido agridulce</h3><p>Usa la combinación y las proporciones de la receta probada. Un salteado de ambos no se puede conservar con ese proceso.</p><p><a href="https://nchfp.uga.edu/how/pickle/vegetable-pickles/pickled-bread-and-butter-zucchini/">Receta probada (inglés)</a></p></article>
 <article class="card" data-ingredients="tomate pimiento"><p class="badges"><span class="tag">Preparación cocinada</span> <span class="tag tag-destino">Congelador</span></p><h3>Sofrito de tomate y pimiento</h3><p>Es una base cocinada para arroces y guisos. Si no lo vas a servir al momento, enfríalo y congélalo por raciones; no lo envases para despensa.</p></article>
 <article class="card" data-ingredients="calabaza cebollas"><p class="badges"><span class="tag">Preparación cocinada</span> <span class="tag tag-destino">Congelador</span></p><h3>Crema de calabaza y cebolla</h3><p>Cocina la crema y congélala en porciones tras enfriarla. La receta de calabaza en dados a presión no sirve para envasar esta crema en tarros.</p></article>
 <article class="card" data-ingredients="tomate pepino"><p class="badges"><span class="tag">Cocina fresca</span> <span class="tag tag-destino">Consumo inmediato</span></p><h3>Ensalada de tomate y pepino</h3><p>Es una forma de aprovecharlos en el momento, no una conserva.</p></article>
-<article class="card" data-ingredients="tomate pepino pimiento"><p class="badges"><span class="tag">Cocina fresca</span> <span class="tag tag-destino">Consumo inmediato</span></p><h3>Gazpacho con tres verduras</h3><p>Consúmelo como plato fresco; no lo guardes a temperatura ambiente en un tarro.</p></article></div></section><aside class="notice" aria-label="Seguridad alimentaria"><strong>Un tarro cerrado no convierte una preparación en conserva.</strong><p>Elige primero el método y respeta el destino de almacenamiento que indica la receta. No improvises ingredientes, proporciones ni tratamientos. <a href="/metodos/#seguridad">Consulta los criterios de seguridad</a>.</p></aside></main>
+<article class="card" data-ingredients="tomate pepino pimiento"><p class="badges"><span class="tag">Cocina fresca</span> <span class="tag tag-destino">Consumo inmediato</span></p><h3>Gazpacho con tres verduras</h3><p>Consúmelo como plato fresco; no lo guardes a temperatura ambiente en un tarro.</p></article>
+<article class="card" data-ingredients="acelgas ajos"><p class="badges"><span class="tag tag-destino">Congelador o nevera</span></p><h3>Pesto de hojas de acelga</h3><p>Escalda las hojas y tritúralas con ajo, frutos secos y queso. La receta explica cómo congelarlo en cubitos.</p><p><a href="/recetas-con-acelgas.html#pesto">Ver receta: Pesto de hojas de acelga</a></p></article>
+<article class="card" data-ingredients="acelgas patatas puerro"><p class="badges"><span class="tag tag-destino">Congelador</span></p><h3>Crema de acelgas, patata y puerro</h3><p>Una crema cocinada para congelar por raciones, no para guardar en tarros en la despensa.</p><p><a href="/recetas-con-acelgas.html#crema">Ver receta: Crema de acelgas, patata y puerro</a></p></article>
+<article class="card" data-ingredients="acelgas ajos"><p class="badges"><span class="tag tag-destino">Solo nevera</span></p><h3>Pencas escabechadas con pimentón ahumado</h3><p>Aprovecha las pencas con ajo y pimentón. Este escabeche casero se guarda en frío, no en la despensa.</p><p><a href="/recetas-con-acelgas.html#escabeche">Ver receta: Pencas escabechadas con pimentón ahumado</a></p></article>
+<article class="card" data-ingredients="acelgas cebollas pimiento"><p class="badges"><span class="tag tag-destino">Solo nevera</span></p><h3>Relish de pencas con cebolla morada y pimiento rojo</h3><p>Un encurtido picado fino para bocadillos o pescados. La receta usa cebolla morada y pimiento rojo.</p><p><a href="/recetas-con-acelgas.html#relish">Ver receta: Relish de pencas con cebolla morada y pimiento rojo</a></p></article>
+<article class="card" data-ingredients="tomate cebollas guindilla"><p class="badges"><span class="tag tag-destino">Solo nevera</span></p><h3>Salsa fresca picante de tomate y lima</h3><p>Con tomate maduro, cebolla morada, guindilla fresca y lima. No es una salsa fermentada ni una conserva de despensa.</p><p><a href="/recetas-con-tomate.html#salsa-picante">Ver receta: Salsa fresca picante de tomate y lima</a></p></article>
+</div></section></div></section><aside class="notice" aria-label="Seguridad alimentaria"><strong>Un tarro cerrado no convierte una preparación en conserva.</strong><p>Elige primero el método y respeta el destino de almacenamiento que indica la receta. No improvises ingredientes, proporciones ni tratamientos. <a href="/metodos/#seguridad">Consulta los criterios de seguridad</a>.</p></aside></main>
 <footer><div class="wrap"><a href="/metodos/#seguridad">Fuentes y seguridad</a><p class="muted">Guía informativa. No vendemos productos.</p></div></footer>
+<script>
+(() => {
+  const panel = document.querySelector('#selector-combinaciones');
+  const controls = panel.querySelector('fieldset');
+  const status = panel.querySelector('#resultado-combinaciones');
+  const catalog = panel.querySelector('#todas-las-combinaciones');
+  const exact = panel.querySelector('#puedes-hacerla');
+  const close = panel.querySelector('#falta-un-ingrediente');
+  const exactCards = exact.querySelector('.cards');
+  const closeCards = close.querySelector('.cards');
+  const cards = [...catalog.querySelectorAll('[data-ingredients]')];
+  const options = [...controls.querySelectorAll('input[type="checkbox"]')];
+  const names = new Map(options.map(input => [input.value, input.parentElement.textContent.trim()]));
+  const clear = panel.querySelector('#limpiar-ingredientes');
+
+  function update() {
+    const picked = new Set(options.filter(input => input.checked).map(input => input.value));
+    let ready = 0;
+    let nearly = 0;
+    for (const card of cards) {
+      const missing = card.dataset.ingredients.split(' ').filter(name => !picked.has(name));
+      let place = catalog.querySelector('.cards');
+      const note = card.querySelector('.ingrediente-pendiente');
+      if (picked.size && missing.length === 0) {
+        place = exactCards;
+        ready++;
+      } else if (picked.size && missing.length === 1) {
+        place = closeCards;
+        nearly++;
+        note.textContent = 'Te falta: ' + names.get(missing[0]) + '.';
+      }
+      note.hidden = place !== closeCards;
+      place.append(card);
+    }
+    catalog.hidden = picked.size > 0;
+    exact.hidden = !picked.size;
+    close.hidden = !picked.size;
+    exact.querySelector('.sin-resultados').hidden = ready > 0;
+    close.querySelector('.sin-resultados').hidden = nearly > 0;
+    clear.hidden = !picked.size;
+    status.textContent = picked.size
+      ? (ready === 1 ? '1 propuesta con lo que tienes' : ready + ' propuestas con lo que tienes')
+        + ' · ' + (nearly === 1 ? '1 propuesta a la que le falta un ingrediente.' : nearly + ' propuestas a las que les falta un ingrediente.')
+      : 'Marca las verduras que tienes para filtrar todas las propuestas.';
+  }
+
+  for (const card of cards) {
+    const note = document.createElement('p');
+    note.className = 'ingrediente-pendiente';
+    note.hidden = true;
+    card.append(note);
+  }
+  controls.addEventListener('change', update);
+  clear.addEventListener('click', () => {
+    for (const input of options) input.checked = false;
+    options[0].focus();
+    update();
+  });
+  controls.hidden = false;
+  update();
+})();
+</script>
 </body></html>
