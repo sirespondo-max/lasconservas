@@ -2,14 +2,14 @@
 const filterGroup=document.querySelector('[data-filters]');
 if(filterGroup){
   const buttons=[...filterGroup.querySelectorAll('button')];
-  const options=[...document.querySelectorAll('[data-destination]')];
+  const options=[...document.querySelectorAll('[data-method], [data-destination]')];
   const state=document.querySelector('#resultado-filtro');
-  const label={todas:'todas',nevera:'la nevera',congelador:'el congelador',despensa:'la despensa'};
+
   function render(choice){
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===choice)));
     let count=0;
-    for(const option of options){option.hidden=choice!=='todas'&&option.dataset.destination!==choice;if(!option.hidden)count++;}
-    state.textContent=count? count+' '+(count===1?'opción disponible.':'opciones disponibles.') : 'Aún no hay una opción revisada para '+label[choice]+'. Elige otro destino.';
+    for(const option of options){option.hidden=choice!=='todas'&&!(option.dataset.method||option.dataset.destination).split(' ').includes(choice);if(!option.hidden)count++;}
+    state.textContent=count? count+' '+(count===1?'opción disponible.':'opciones disponibles.') : 'No hay una opción revisada para este método.';
   }
   filterGroup.hidden=false;state.hidden=false;render('todas');
   filterGroup.addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(b)render(b.dataset.filter);});
