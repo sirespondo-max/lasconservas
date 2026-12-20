@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">  
-<url><loc>https://lasconservas.com/</loc></url>  
-<url><loc>https://lasconservas.com/tomate/</loc></url>  
-<url><loc>https://lasconservas.com/pepino/</loc></url>  
-<url><loc>https://lasconservas.com/pimiento/</loc></url>  
-<url><loc>https://lasconservas.com/metodos/</loc></url>  
-<url><loc>https://lasconservas.com/combinaciones/</loc></url>  
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://lasconservas.com/</loc></url>
+  <url><loc>https://lasconservas.com/tomate/</loc></url>
+  <url><loc>https://lasconservas.com/pepino/</loc></url>
+  <url><loc>https://lasconservas.com/pimiento/</loc></url>
+  <url><loc>https://lasconservas.com/calabaza/</loc></url>
+  <url><loc>https://lasconservas.com/calabacin/</loc></url>
+  <url><loc>https://lasconservas.com/cebollas/</loc></url>
+  <url><loc>https://lasconservas.com/ajos/</loc></url>
+  <url><loc>https://lasconservas.com/acelgas/</loc></url>
+  <url><loc>https://lasconservas.com/metodos/</loc></url>
+  <url><loc>https://lasconservas.com/combinaciones/</loc></url>
 </urlset>
