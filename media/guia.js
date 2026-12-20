@@ -35,6 +35,8 @@ if(mix){
   const hero = document.querySelector('main .hero');
   if (!hero) return;
   const [plant,harvest,sources] = season[path];
+  const months = {"tomate": ["Abril a junio", "Junio a noviembre"], "pepino": ["Mayo a julio", "Junio a octubre"], "pimiento": ["Abril a junio", "Julio a noviembre"], "calabaza": ["Abril a mayo (trasplante); abril a junio (siembra)", "Septiembre a diciembre"], "calabacin": ["Abril a mayo (trasplante); abril a junio (siembra)", "Junio a noviembre"], "cebollas": ["Febrero a abril o septiembre a diciembre", "Abril a octubre"], "ajos": ["Noviembre a enero", "Junio a julio"], "acelgas": ["Abril a noviembre (trasplante); abril a octubre (siembra)", "Enero a diciembre, según el clima"]};
+  const [plantMonths,harvestMonths] = months[path];
   const el = (tag, text) => {
     const node = document.createElement(tag);
     if (text) node.textContent = text;
@@ -45,8 +47,9 @@ if(mix){
   block.setAttribute('aria-labelledby','calendario-ficha-titulo');
   const h=el('h2','Cuándo plantar y recolectar');
   h.id='calendario-ficha-titulo'; block.append(h);
-  for (const [label,body] of [['Cuándo plantar:',plant],['Cuándo recolectar:',harvest]]) {
-    const p=el('p'); p.append(el('strong',label), ' '+body); block.append(p);
+  for (const [label,range,body] of [['Cuándo plantar:',plantMonths,plant],['Cuándo recolectar:',harvestMonths,harvest]]) {
+    const p=el('p'); const chip=el('b',range); chip.className='tag'; chip.setAttribute('data-meses','');
+    p.append(el('strong',label), ' ', chip, ' '+body); block.append(p);
   }
   const details = el('details'); details.append(el('summary','Fuentes de la ficha'));
   const list=el('ul');
